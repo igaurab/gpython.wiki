@@ -7,12 +7,12 @@ Related pages: [Vim](Vim) for the editor keys, [Commands](Commands) for `:` comm
 
 | Mode | Badge color | What the keys do |
 |---|---|---|
-| INSERT | green | Type text |
-| NORMAL | yellow | Vim commands in the editor |
-| VISUAL | magenta | Vim selection in the editor |
-| REPLACE | red | Type over text |
-| CELL | blue | Work on cells |
-| DEBUG | red | The debugger is paused in a cell |
+| INSERT | <img src="images/mode-insert.png" height="22" alt="INSERT"> green | Type text |
+| NORMAL | <img src="images/mode-normal.png" height="22" alt="NORMAL"> yellow | Vim commands in the editor |
+| VISUAL | <img src="images/mode-visual.png" height="22" alt="VISUAL"> purple | Vim selection in the editor |
+| REPLACE | <img src="images/mode-replace.png" height="22" alt="REPLACE"> red | Type over text |
+| CELL | <img src="images/mode-cell.png" height="22" alt="CELL"> blue | Work on cells |
+| DEBUG | <img src="images/mode-debug.png" height="22" alt="DEBUG"> red | The debugger is paused in a cell |
 
 How to change mode:
 

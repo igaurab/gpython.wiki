@@ -104,14 +104,14 @@ Three things show the mode. They use the same color, so one look is sufficient.
 
 | Mode | Color | Badge in the bottom bar | Cursor | Bar at the left of the cell |
 |---|---|---|---|---|
-| CELL | Sky blue `#38bdf8` | `CELL` | A blue block on the current line of the selected cell | Blue |
-| NORMAL | Yellow `#f5c451` | `NORMAL` | A yellow block | Yellow |
-| INSERT | Green `#a3e635` | `INSERT` | A green block | Green |
-| VISUAL | Purple `#c084fc` | `VISUAL` | A purple block. The selection is highlighted | Purple |
-| REPLACE | Light red `#f87171` | `REPLACE` | A red block | Red |
-| DEBUG | Red `#ef4444` | `DEBUG` | — | Red on the paused cell. The paused line is lit |
+| CELL | <img src="images/color-cell.png" height="14" alt=""> Sky blue `#38bdf8` | <img src="images/mode-cell.png" height="22" alt="CELL"> | A blue block on the current line of the selected cell | Blue |
+| NORMAL | <img src="images/color-normal.png" height="14" alt=""> Yellow `#f5c451` | <img src="images/mode-normal.png" height="22" alt="NORMAL"> | A yellow block | Yellow |
+| INSERT | <img src="images/color-insert.png" height="14" alt=""> Green `#a3e635` | <img src="images/mode-insert.png" height="22" alt="INSERT"> | A green block | Green |
+| VISUAL | <img src="images/color-visual.png" height="14" alt=""> Purple `#c084fc` | <img src="images/mode-visual.png" height="22" alt="VISUAL"> | A purple block. The selection is highlighted | Purple |
+| REPLACE | <img src="images/color-replace.png" height="14" alt=""> Light red `#f87171` | <img src="images/mode-replace.png" height="22" alt="REPLACE"> | A red block | Red |
+| DEBUG | <img src="images/color-debug.png" height="14" alt=""> Red `#ef4444` | <img src="images/mode-debug.png" height="22" alt="DEBUG"> | — | Red on the paused cell. The paused line is lit |
 
-One more bar color is not a mode: a salmon bar (`#e8846b`) shows a stale cell.
+One more bar color is not a mode: a salmon bar (<img src="images/color-stale.png" height="14" alt=""> `#e8846b`) shows a stale cell.
 A stale cell is out of date and must run again.
 
 ### How to see the state of a cell
