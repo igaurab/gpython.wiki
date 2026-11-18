@@ -1,6 +1,7 @@
 **[gpython](Home)**
 
 Using it
+- [Command line](Command-line)
 - [Running cells](Running-cells)
 - [Keys](Keys)
 - [Vim](Vim)

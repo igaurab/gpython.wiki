@@ -6,6 +6,7 @@ Inside gpython, `f1` (or `?` in cell mode) shows every key.
 
 | Page | What is in it |
 |---|---|
+| [Command line](Command-line) | Starting gpython: files, folders, `--no-vim`, `--theme`, `--groups`, the uv flags |
 | [Running cells](Running-cells) | Lazy and reactive run modes, the `r …` run keys, [concurrent cells](Running-cells#concurrent-cells) (independent cells run at the same time), the one-definition rules |
 | [Keys](Keys) | The three modes, keys that work everywhere, cell mode, ex commands |
 | [Vim](Vim) | Normal, visual and insert mode in the editor, and what differs from older gpython |
