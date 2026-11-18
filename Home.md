@@ -6,7 +6,7 @@ Inside gpython, `f1` (or `?` in cell mode) shows every key.
 
 | Page | What is in it |
 |---|---|
-| [Running cells](Running-cells) | Lazy and reactive run modes, the `r …` run keys, concurrent cells, the one-definition rules |
+| [Running cells](Running-cells) | Lazy and reactive run modes, the `r …` run keys, [concurrent cells](Running-cells#concurrent-cells) (independent cells run at the same time), the one-definition rules |
 | [Keys](Keys) | The three modes, keys that work everywhere, cell mode, ex commands |
 | [Vim](Vim) | Normal, visual and insert mode in the editor, and what differs from older gpython |
 | [Variables and the debugger](Variables-and-the-debugger) | The variables panel, `breakpoint()`, loop pictures, time travel, recording limits |
