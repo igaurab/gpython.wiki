@@ -1,21 +1,48 @@
-gpython is a Python notebook in the terminal, inspired by marimo: cells know which
-variables they define and use, and runs follow that graph.
+gpython is a Python notebook that runs in the terminal.
+Each cell knows the variables it defines and the variables it uses.
+gpython uses this data to run cells in the correct sequence.
 
-Install and first steps are in the [README](https://github.com/igaurab/gpython#readme).
-Inside gpython, `f1` (or `?` in cell mode) shows every key.
+The package name on PyPI is `gpynb`. The commands are `gpython` and `gpy`.
 
-| Page | What is in it |
+## Start here
+
+| If you want to | Read |
 |---|---|
-| [Command line](Command-line) | Starting gpython: files, folders, `--no-vim`, `--theme`, `--groups`, the uv flags |
-| [Running cells](Running-cells) | Lazy and reactive run modes, the `r …` run keys, [concurrent cells](Running-cells#concurrent-cells) (independent cells run at the same time), the one-definition rules |
-| [Keys](Keys) | The three modes, keys that work everywhere, cell mode, ex commands |
-| [Vim](Vim) | Normal, visual and insert mode in the editor, and what differs from older gpython |
-| [Variables and the debugger](Variables-and-the-debugger) | The variables panel, `breakpoint()`, loop pictures, time travel, recording limits |
-| [Markdown cells](Markdown-cells) | Making, editing and rendering markdown cells |
-| [Files, windows and tabs](Files-windows-and-tabs) | File explorer, outline, splits, window manager, tabs, buffers |
-| [Python environments](Python-environments) | Switching venvs, new uv envs, installing packages, missing modules |
-| [Images](Images) | Matplotlib figures in the terminal, the full-screen viewer, `:img` |
-| [Themes and status bar](Themes-and-status-bar) | Theme picker, the bottom bar's modules, cell headers, the config file |
-| [Configuration](Configuration) | Every setting, its `:set` command and its `config.toml` key: concurrent cells, run mode, vim, autoinstall |
+| Install gpython and run your first cell | [Getting started](Getting-started) |
+| Find a key | [Keys](Keys) or press `f1` in gpython |
+| Find a `:` command | [Commands](Commands) |
+| Change a setting, or find the config file | [Configuration](Configuration) |
+| Repair a problem | [Troubleshooting](Troubleshooting) |
+
+## All pages
+
+**Use the notebook**
+
+| Page | Contents |
+|---|---|
+| [Getting started](Getting-started) | Installation, the screen, the three modes, a first session |
+| [Command line](Command-line) | The options of the `gpython` command |
+| [Running cells](Running-cells) | Run modes, the `r` keys, concurrent cells, the rules for names |
+| [Keys](Keys) | Keys for all modes, cell mode and the panels |
+| [Commands](Commands) | All `:` commands |
+| [Vim](Vim) | The editor: normal, visual and insert mode |
+| [Markdown cells](Markdown-cells) | Text cells, pictures in text cells |
+| [Variables and the debugger](Variables-and-the-debugger) | The variables panel, `breakpoint()`, recorded steps |
+| [Images](Images) | Figures in the terminal, the image viewer, `:img` |
+
+**Set up the workspace**
+
+| Page | Contents |
+|---|---|
+| [Configuration](Configuration) | All settings, the config file, environment variables, the files gpython writes |
+| [Files, windows and tabs](Files-windows-and-tabs) | File explorer, file finder, outline, windows, tabs, buffers |
+| [Python environments](Python-environments) | Environments, uv projects, package installation |
+| [Themes and status bar](Themes-and-status-bar) | Themes, the bottom bar, cell headers |
 | [File formats](File-formats) | `.py` scripts, `# %%` cells, marimo notebooks, `.ipynb` |
-| [Development](Development) | Source layout, tests, how a release is made |
+
+**Help and project**
+
+| Page | Contents |
+|---|---|
+| [Troubleshooting](Troubleshooting) | Known problems and their solutions |
+| [Development](Development) | Source layout, tests, benchmarks, releases |

@@ -1,30 +1,94 @@
 ## Themes
 
-`ctrl+t` opens a theme picker with live preview: move through the list and
-the whole notebook (editor syntax colours included) changes as you go;
-`enter` keeps the theme and writes it to `~/.config/gpython/config.toml`,
-`escape` restores the one you had. Every later session starts in the saved
-theme. `:theme name` does the same without the picker and is saved too;
-`--theme name` applies to that run only; `:theme` alone shows the current one.
+### Set a theme
 
-The default theme, `terminal` (also `:theme default`), uses your terminal's
-own colours and background, so gpython looks like whatever colorscheme the
-terminal has. Syntax colours are the terminal's 16 named colours.
+| How | Result | Saved |
+|---|---|---|
+| `ctrl+t` | Opens the theme picker | Yes, when you press `enter` |
+| `:theme name` | Sets the theme | Yes |
+| `:theme` | Shows the current theme | — |
+| `--theme name` on the command line | Sets the theme for this session | No |
+| `theme = "name"` in the config file | Sets the theme at start | — |
 
-Themes: terminal, catppuccin (mocha, macchiato, frappe, latte), gruvbox (dark, light),
-material (oceanic, palenight, darker, lighter), nord, dracula, tokyo-night,
-solarized (dark, light), monokai, plus Textual's built-in themes.
+`ctrl+t` does not work in insert mode. There it is a vim key.
+
+### The theme picker
+
+- Move through the list. The full notebook changes immediately, with the syntax colors of the editor.
+- Type to filter the list.
+- `enter` keeps the theme and saves it.
+- `escape` goes back to the theme you had.
+
+### The `terminal` theme
+
+`terminal` is the default theme. It uses the colors and the background of your terminal.
+Thus gpython looks like the color scheme of the terminal.
+The syntax colors are the 16 named colors of the terminal.
+
+`:theme default` and `:theme ansi` also select it.
+
+### Theme names
+
+| Family | Names |
+|---|---|
+| Terminal | `terminal` |
+| Catppuccin | `catppuccin-mocha`, `catppuccin-macchiato`, `catppuccin-frappe`, `catppuccin-latte` |
+| Gruvbox | `gruvbox`, `gruvbox-light` |
+| Material | `material-oceanic`, `material-palenight`, `material-darker`, `material-lighter` |
+| Nord | `nord`, `nord-light` |
+| Dracula | `dracula`, `dracula-light` |
+| Tokyo Night | `tokyo-night`, `tokyo-night-light` |
+| Solarized | `solarized-dark`, `solarized-light` |
+| Monokai | `monokai`, `monokai-light` |
+| Textual | The themes that come with Textual, for example `textual-dark`, `flexoki`, `rose-pine`, `atom-one-dark` |
+
+Short names: `catppuccin` is `catppuccin-mocha`. `material` and `material-dark` are
+`material-darker`. `gruvbox-dark` is `gruvbox`.
 
 ## Bottom bar
 
-The last row shows the mode badge on the left and, on the right, modules like a tmux
-status line: the clock, the host name, cpu, ram and gpu (gpu only where `nvidia-smi`
-exists). All are on by default. cpu and gpu draw the last twelve samples as vertical
-bars, btop style (`cpu ▂▃▅▃▂ 33%`), ram is a block meter (`ram ▪▪▪▪▪▪ 55% 14.1G/32.0G`);
-every bar and number is green under 30%, yellow under 80%, red above. In the config:
+The last row of the screen is the bottom bar.
+
+- On the left: the mode badge (NORMAL, INSERT, CELL, …).
+- On the right: modules, as in a tmux status line.
+
+### Modules
+
+| Module | Shows |
+|---|---|
+| `mode` | The mode badge |
+| `clock` | The date and time |
+| `host` | The host name |
+| `cpu` | The last twelve samples as vertical bars, and a percentage: `cpu ▂▃▅▃▂ 33%` |
+| `ram` | A block meter, a percentage and the quantity: `ram ▪▪▪▪▪▪ 55% 14.1G/32.0G` |
+| `gpu` | As `cpu`. Only on computers that have `nvidia-smi` |
+
+All modules are on by default.
+
+Colors of the bars and numbers:
+
+| Load | Color |
+|---|---|
+| Below 30% | Green |
+| 30% to 80% | Yellow |
+| Above 80% | Red |
+
+### Settings
+
+| Task | How |
+|---|---|
+| Hide the bar | `:set nostatusbar`, or `status_bar = false` |
+| Show the bar | `:set statusbar` |
+| Remove one module | `status.<module> = false`, for example `status.cpu = false` |
+| Set the sequence of the modules | `status.layout = "mode clock host ram"` |
+| Set the clock format | `status.clock_format = "%H:%M"` (a `strftime` pattern) |
+| Draw one level symbol and no graph | `status.style = "tmux"`, for example `cpu [▃] 51%` |
+
+The `status.` keys have no `:set` command. Put them in the config file:
 
 ```toml
 status_bar = true
+
 [status]
 cpu = false
 layout = "mode clock host ram"
@@ -32,15 +96,20 @@ clock_format = "%H:%M"
 style = "tmux"
 ```
 
-`status.<module> = false` drops a module, `status.layout` orders them (`mode clock host
-cpu ram gpu` is the default), `status.clock_format` is a `strftime` pattern, `status.style
-= "tmux"` draws one level glyph in brackets (`cpu [▃] 51%`) instead of the btop graphs.
-`:set nostatusbar` hides the whole bar and `:set statusbar` brings it back.
+The defaults are on the [Configuration](Configuration#bottom-bar-settings) page.
 
 ## Cell headers
 
-Cell headers read `✓ c3 [4] 1.25s  defines x · uses y`: display position,
-execution count (like Jupyter's `In [4]`) and, when `t` has turned it on, the run
-time (`12ms`, `420ms`, `1.25s`, `1m 05s`).
+A cell header looks like this: `✓ c3 [4] 1.25s  defines x · uses y`
 
-Every setting and the config file are on the [Configuration](Configuration) page.
+| Part | Meaning |
+|---|---|
+| `✓` | The state of the cell. See [the marks](Getting-started#how-to-see-the-state-of-a-cell) |
+| `c3` | The position of the cell in the notebook |
+| `[4]` | The run number, as `In [4]` in Jupyter |
+| `1.25s` | The run time. It shows only when `t` or `:set time` turned it on |
+| `defines x · uses y` | The names that the cell defines and uses |
+
+Run time formats: `12ms`, `420ms`, `1.25s`, `1m 05s`.
+
+The prompts of `r 6`, `g 6` and `r t` show in the header of the screen while you type them.

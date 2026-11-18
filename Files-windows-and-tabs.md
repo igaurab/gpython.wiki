@@ -1,130 +1,217 @@
-gpython opens several notebooks at once, the way vim opens several files:
-each notebook is a *window*, windows can be split, and tabs group windows.
-Every notebook has its own kernel (its own variables, its own `__file__`).
+gpython can open more than one notebook at the same time, as vim opens more than one file.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Buffer | An open notebook. Each buffer has its own kernel, thus its own variables and its own `__file__` |
+| Window | An area of the screen that shows one buffer |
+| Tab | A group of windows |
+| Hidden buffer | A buffer that no window shows. Its kernel continues to run |
 
 ## File explorer
 
-Open with `ctrl+b`, `:Ex`, `:e` with no name. A tree of the
-notebook's folder on the left: folders and `.py`/`.ipynb` files, hidden files
-and other extensions behind `.`. Keys inside it:
+The explorer is a tree of the folder of the notebook, on the left.
+It shows folders, `.py` files and `.ipynb` files.
+
+Open or close it with `ctrl+b`, `:Ex`, or `:e` without a name. `ctrl+b` works in all modes.
 
 | Key | Action |
 |---|---|
 | `j` / `k`, `gg` / `G` | Move |
-| `h` / `l` | Collapse (or go to the parent) / expand a folder; `l` on a file opens it |
-| `enter` / `o` / `t` | Open the file in its own tab (a folder expands); a blank untitled window is reused |
-| `e` | Open the file in the current window (like `:e`) |
-| `s` / `v` | Open in a horizontal / vertical split |
-| `-` | Go up: the parent folder becomes the root |
-| `C` | Make the folder under the cursor the root |
-| `%` | New notebook in the folder under the cursor |
-| `/`, `n` | Search file names, repeat |
-| `.` | Show hidden and non-notebook files |
-| `R` | Reload |
+| `h` | Close a folder, or go to the parent |
+| `l` | Open a folder. On a file: open the file |
+| `enter`, `o`, `t` | Open the file in its own tab |
+| `e` | Open the file in the current window, as `:e` does |
+| `s` / `v` | Open the file in a horizontal / vertical split |
+| `-` | Make the parent folder the root |
+| `C` | Make the folder at the cursor the root |
+| `%` | Make a new notebook in the folder at the cursor |
+| `/`, `n` | Search file names; search again |
+| `.` | Show hidden files and files that are not notebooks |
+| `R` | Load the tree again |
 | `q`, `escape`, `ctrl+b` | Hide the explorer |
 
-`ctrl+b` toggles the explorer from anywhere, also in vim normal mode (it is not
-page up). While the explorer has the keyboard the mode badge stays NORMAL, as in
-vim; its keys are the ones in the table above. The explorer stays open after a
-file is opened; `ctrl+h` or `ctrl+w h` from the leftmost window (or `ctrl+w w`)
-goes back to it while it is shown, and `ctrl+l` returns to the notebook. Terminals send `ctrl+h`
-as backspace, so backspace does the same outside insert mode. A file that is
-already open is shown (its tab focused) instead of being opened twice. Clicking
-a file opens it too.
+Rules:
+
+- A click on a file opens it.
+- The explorer stays open after you open a file.
+- If the file is open, gpython goes to its tab. It does not open the file a second time.
+- gpython uses an empty window without a name before it makes a new one.
+- While the explorer has the keyboard, the mode badge shows NORMAL.
+
+### Go between the explorer and the notebook
+
+| Key | Action |
+|---|---|
+| `ctrl+h`, `ctrl+w h` | From the leftmost window: go to the explorer, if it shows |
+| `backspace` | Same as `ctrl+h`, because terminals send `ctrl+h` as backspace. Not in insert mode |
+| `ctrl+l` | From the explorer: go back to the notebook |
+| `ctrl+w w` | Next window. The explorer is the first window |
+
+## File finder
+
+The finder is a popup that searches files by name.
+Open it with `space f f` (cell mode or normal mode), `:find [text]`, or the command palette.
+
+| Key | Action |
+|---|---|
+| Type | Filter the list |
+| `ctrl+n` / `ctrl+p`, `↓` / `↑` | Move |
+| `enter` | Open the file in its own tab |
+| `escape` | Close |
+
+- The text matches when its letters are in the path in the same sequence. The letters can have other letters between them.
+- gpython searches the root folder of the explorer.
+- In a git checkout, the list comes from `git ls-files`. Thus gpython obeys `.gitignore`.
+- In other folders, gpython ignores hidden folders and tool folders.
 
 ## Outline
 
-Open with `ctrl+o`, `:outline`, `:tags`. The explorer's twin on the right:
-one node per cell (`c2  defines np, xs`, a markdown cell shows its heading),
-expandable to the names it defines: imports, variables, functions with their
-signature, classes. Once a cell has run, variables show the kernel's type and
-value (`xs  list  [1, 2, 3]`). The cursor follows you: the current cell, or
-the function or class whose lines hold the editor cursor, like tagbar. A
-footer shows the cell's edges in the dependency graph (`← uses c1, c2   →
-used by c4`). `ctrl+w l` from the rightmost window focuses it, then:
+The outline is a panel on the right. It shows the structure of the notebook.
+Open or close it with `ctrl+o` (cell mode), `:outline` or `:tags`.
 
-| key | action |
+What it shows:
+
+- One node for each cell, for example `c2  defines np, xs`. A markdown cell shows its heading.
+- Below each cell: its imports, variables, functions (with their parameters) and classes.
+- After a cell ran: the type and value of each variable, for example `xs  list  [1, 2, 3]`.
+- At the bottom: the links of the cell, for example `← uses c1, c2   → used by c4`.
+
+The cursor of the outline follows you. It shows the current cell, or the function or class
+that contains the editor cursor.
+
+Go to the outline with `ctrl+w l` from the rightmost window.
+
+| Key | Action |
 |---|---|
 | `j` / `k` | Move through the cells and their definitions |
-| `enter` | Jump: a cell selects it, a definition opens the cell's editor on that line |
-| `h` / `l` | Collapse / expand a cell |
+| `enter` | On a cell: select it. On a definition: open the editor on that line |
+| `h` / `l` | Close / open a cell |
 | `q` | Hide the outline and go back to the notebook |
-| `escape`, `ctrl+w h` | Back to the notebook, the outline stays |
+| `escape`, `ctrl+w h` | Go back to the notebook. The outline stays |
 
-It replaces the old f2 variables table. In insert mode `ctrl+o` keeps vim's
-meaning (one normal-mode command); use `:outline` there.
+In insert mode, `ctrl+o` is a vim key. Use `:outline` there.
 
 ## Windows
 
-`ctrl+w` then a key, as in vim (not in insert mode, where
-`ctrl+w` deletes a word):
+Press `ctrl+w`, then a key, as in vim.
+In insert mode `ctrl+w` deletes a word. Press `escape` first.
+
+### Make and close
+
+| Key | Command | Action |
+|---|---|---|
+| `ctrl+w s` | `:sp [file]` | New window below. Without a file: an empty notebook |
+| `ctrl+w v` | `:vs [file]` | New window on the right |
+| `ctrl+w q` | `:q` | Close this window. gpython asks if there are changes. The last window quits |
+| `ctrl+w o` | `:only` | Keep only this window |
+
+### Go to a window
 
 | Key | Action |
 |---|---|
-| `ctrl+w s` / `:sp [file]` | Split: a new window below (an untitled notebook, or `file`) |
-| `ctrl+w v` / `:vs [file]` | Vertical split: a new window to the right |
-| `ctrl+w h` `j` `k` `l` | Focus the window to the left / below / above / right |
-| `ctrl+w w` / `ctrl+w p` | Next / previous window (the explorer counts as the first) |
-| `ctrl+w q` / `:q` | Close this window (asks if unsaved; closing the last one quits) |
-| `ctrl+w o` / `:only` | Keep only this window |
-| `ctrl+w T` | Move this window to a new tab |
-| `ctrl+w M` / `:tabmerge` | The reverse: put the window back where `T` took it from (else into the previous tab) |
-| `ctrl+w z` / `:zoom` | Zoom: the window fills the tab; again brings the splits back (like tmux's prefix z) |
-| `ctrl+w x` | Swap this window with the next one in its row or column |
-| `ctrl+w r` / `R` | Rotate the windows of this row or column forward / back |
-| `ctrl+w H` `J` `K` `L` | Move the window to the far left / bottom / top / right, full height or width (turns side-by-side into stacked and back) |
-| `ctrl+w space` / `:windows` | The window manager (below) |
-| `ctrl+w =`, `+` `-` `<` `>` | Equalize / resize |
+| `ctrl+w h` `j` `k` `l` | Window on the left / below / above / on the right |
+| `ctrl+h` / `ctrl+l` | Window on the left / right |
+| `ctrl+w w` / `ctrl+w p` | Next / previous window |
 
-Moving to another window, splitting or closing undoes a zoom. While zoomed, the
-status line says so and the tab line marks the tab with `⤢`.
+### Arrange
+
+| Key | Command | Action |
+|---|---|---|
+| `ctrl+w z` | `:zoom` | The window fills the tab. Press again to show the splits |
+| `ctrl+w x` | | Swap with the next window in the row or column |
+| `ctrl+w r` / `R` | | Rotate the windows of the row or column forward / back |
+| `ctrl+w H` `J` `K` `L` | | Move the window to the far left / bottom / top / right, at full height or width |
+| `ctrl+w T` | | Move the window to a new tab |
+| `ctrl+w M` | `:tabmerge` | Put the window back where `T` took it from. If that is not possible: the previous tab |
+| `ctrl+w =` | | Make all windows the same size |
+| `ctrl+w +` / `-` | | Taller / shorter |
+| `ctrl+w >` / `<` | | Wider / narrower |
+| `ctrl+w space` | `:windows` | Open the window manager |
+
+- When you go to a different window, split or close, the zoom ends.
+- While a window is zoomed, the status line says so and the tab line shows `⤢` on the tab.
+- When a tab has more than one window, each window has a status line with the file name, a mark for changes, and the kernel state. The line of the active window is highlighted.
 
 ## Window manager
 
-Open with `ctrl+w space` or `:windows`: a floating list of every
-tab, the windows in each, and the hidden buffers, with a map of the selected
-tab's layout and what the selected notebook is (path, kernel, unsaved). The keys
-are printed at the bottom of the popup:
+The window manager is a floating list of all tabs, their windows, and the hidden buffers.
+Open it with `ctrl+w space` or `:windows`.
+
+- The left side is the list.
+- The right side is a map of the layout of the selected tab, and data about the selected notebook: path, kernel, changes.
+- The popup shows its keys at the bottom.
+- Moves and closes keep the popup open. Thus you can arrange a layout in one operation.
 
 | Key | Action |
 |---|---|
-| `j` `k` / arrows, `g` `G`, click | Move (click the selected row, or double-click, to go there) |
+| `j` `k`, arrows, `g` `G` | Move |
+| Click on the selected row, or double-click | Go there |
 | `enter` | Go there: a tab, a window, or show a hidden buffer in the current window |
-| `s` / `v` | Put the selected notebook in a split below / beside the window you came from (it moves from another tab, or a hidden buffer is shown) |
-| `t` | Give it a tab of its own |
-| `z` | Go there and zoom it |
-| `x` | Close its window (or a whole tab); the notebook stays a hidden buffer |
-| `d` / `D` | Delete the buffer and stop its kernel (`D` even when unsaved) |
-| `J` / `K` | Move its tab right / left (`:tabmove N` does the same) |
-| `1`-`9` | Go to that tab |
-| `/` | Filter by name; `esc` clears the filter, `esc` again closes |
-
-When a tab has several windows each shows a status line with its file name,
-dirty mark and kernel state; the active window's line is highlighted.
+| `s` / `v` | Put the selected notebook in a split below / adjacent to the window you came from |
+| `t` | Give it its own tab |
+| `z` | Go there and zoom |
+| `x` | Close its window, or a full tab. The notebook stays as a hidden buffer |
+| `d` | Delete the buffer and stop its kernel |
+| `D` | The same, also when there are changes that are not saved |
+| `J` / `K` | Move its tab right / left |
+| `1`–`9` | Go to that tab |
+| `/` | Filter by name. `escape` clears the filter. A second `escape` closes |
 
 ## Tabs
 
-`:tabnew [file]`, `gt` / `gT` / `2gt` (normal and cell mode),
-`:tabn`, `:tabp`, `:tabclose`, `:tabonly`, `:tabmove N`. The tab line appears above the
-notebook once there are two tabs (or a hidden buffer, see below); click a tab
-to switch. `gpython a.py b.py` opens one tab per file.
+| Key or command | Action |
+|---|---|
+| `:tabnew [file]` | New tab |
+| `gt` / `gT` / `2gt` | Next / previous / second tab. Normal mode and cell mode |
+| `:tabn [N]` / `:tabp` | Next tab (or tab N) / previous tab |
+| `:tabfirst` / `:tablast` | First / last tab |
+| `:tabclose` | Close this tab |
+| `:tabonly` | Close all other tabs |
+| `:tabmove N` | Move this tab. `0` is the start, `last` is the end, `+1` and `-1` move one position |
+
+- The tab line shows above the notebook when there are two or more tabs, or a hidden buffer.
+- A click on a tab goes to it.
+- `gpython a.py b.py` opens one tab for each file.
 
 ## Buffers
 
-As in vim, every opened notebook is a buffer with its own
-kernel, numbered in opening order. Closing a window (`:q`, `ctrl+w q`,
-`:tabclose`) only hides its notebook: variables and outputs stay, and the tab
-line lists hidden buffers (click one to show it).
+gpython gives each buffer a number in the sequence of opening.
+
+When you close a window (`:q`, `ctrl+w q`, `:tabclose`), gpython only hides the notebook:
+
+- Its variables and outputs stay.
+- Its kernel process continues to run.
+- The tab line lists the hidden buffers. A click on one shows it.
+
+To release the kernel, delete the buffer with `:bd`.
 
 | Command | Action |
 |---|---|
-| `:ls` / `:buffers` | List buffers: `%a` current, `a` shown, `h` hidden, `+` unsaved |
-| `:b N` / `:b name` | Show that buffer in the current window (a partial, unique name works) |
+| `:ls`, `:buffers` | List the buffers |
+| `:b N`, `:b name` | Show that buffer in the current window. A part of the name is sufficient if only one buffer matches |
 | `:bn` / `:bp` | Next / previous buffer in the current window |
-| `:bd [N]` | Delete the buffer and stop its kernel (asks if unsaved; `:bd!` does not) |
-| `:e file` | Open a file in the current window (refuses if unsaved; `:e! file` discards) |
+| `:bd [N]` | Delete the buffer and stop its kernel. gpython asks if there are changes |
+| `:bd! [N]` | The same, and do not ask |
+| `:e file` | Open a file in the current window. gpython refuses if there are changes |
+| `:e! file` | The same, and discard the changes |
 
-`:w` saves the current notebook, `:wa` saves every buffer, `:q` on the last
-window quits (asking about any unsaved buffer), `:qa` quits, `:wqa` saves
-everything and quits. Hidden buffers keep their kernel process alive; `:bd`
-frees it.
+Marks in the `:ls` list:
+
+| Mark | Meaning |
+|---|---|
+| `%a` | The current buffer |
+| `a` | A window shows the buffer |
+| `h` | Hidden |
+| `+` | Has changes that are not saved |
+
+## Save and quit with more than one notebook
+
+| Command | Action |
+|---|---|
+| `:w` | Save the current notebook |
+| `:wa` | Save all buffers |
+| `:q` | Close the window. On the last window: quit. gpython asks about each buffer that is not saved |
+| `:qa` | Quit |
+| `:wqa` | Save all and quit |

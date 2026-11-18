@@ -1,41 +1,62 @@
-The command is `gpython`, with `gpy` as a short alias.
+The command is `gpython`. The short name `gpy` does the same.
 
-```sh
-gpython                    # empty untitled notebook (ctrl+s or :w asks for a name)
-gpython script.py          # a plain script is split into cells automatically
-gpython a.py b.py          # several files: one tab each (gt / gT switch)
-gpython notebooks/         # a directory: opens the file explorer there
-gpython --no-vim nb.py     # plain editing, no modal keys
-gpython --theme nord nb.py # colour theme for this run (ctrl+t picks one and remembers it)
-gpython --groups nb.py     # print which cells may run at the same time, then exit
-gpython --version          # print the version and exit
+```
+gpython [--version] [--no-vim] [--theme NAME] [--groups] [uv flags] [FILE | DIR ...]
 ```
 
-Files: `.py` notebooks (plain scripts, `# %%` cells, Jupytext markdown cells),
-marimo notebooks (`@app.cell`) and `.ipynb`; see [File formats](File-formats).
+## What you can open
+
+| Command | Result |
+|---|---|
+| `gpython` | An empty notebook without a name. `ctrl+s` or `:w` asks for a name |
+| `gpython script.py` | The file opens. gpython divides a plain script into cells |
+| `gpython a.py b.py` | Each file opens in its own tab. `gt` and `gT` change the tab |
+| `gpython notebooks/` | The file explorer opens in that folder |
+
+gpython opens `.py` files, marimo notebooks and `.ipynb` files. See [File formats](File-formats).
 
 ## Options
 
 | Option | What it does |
 |---|---|
-| `--no-vim` | Plain editing, no modal keys (`:set vim` / `:set novim` inside gpython is remembered) |
-| `--theme NAME` | Colour theme for this run only; see [Themes and status bar](Themes-and-status-bar) |
-| `--groups` | Print the groups of cells that may run together with `:set concurrent`, and exit; see [Concurrent cells](Running-cells#concurrent-cells) |
-| `-v`, `--version` | Print the version and exit |
-| `-h`, `--help` | Print the usage text and exit |
+| `--no-vim` | Editing without vim modes, for this session. `:set novim` saves the setting |
+| `--theme NAME` or `--theme=NAME` | Color theme for this session only. See [Themes and status bar](Themes-and-status-bar) |
+| `--groups FILE ...` | Print the groups of cells that can run at the same time, then stop. No kernel starts. See [Concurrent cells](Running-cells#concurrent-cells) |
+| `-v`, `-V`, `--version` | Print the version, then stop |
+| `-h`, `--help` | Print the usage text, then stop |
 
-## uv projects
+An option that gpython does not know stops the command and prints the usage text.
 
-In a uv project (a folder with `pyproject.toml`) the kernel runs in the project's
-environment through `uv run --with ipykernel`; ipykernel comes from uv's cache, never
-into the project. These flags mean what they mean to `uv run` and apply to this launch:
+## uv flags
+
+These flags apply only in a uv project. A uv project is a folder that has a `pyproject.toml`
+file, on a computer that has `uv`.
+
+In a uv project, gpython starts the kernel with `uv run --with ipykernel`.
+uv takes ipykernel from its cache. It does not add ipykernel to the project.
+
+The flags have the same meaning as for `uv run`. They apply to this session only.
 
 | Flag | What it does |
 |---|---|
-| `--extra NAME` | Install the project's optional dependencies `NAME` (repeatable) |
-| `--all-extras` | All of them |
-| `--group NAME` | A dependency group (repeatable); `--all-groups` for all |
-| `--with PKG` | A package for this session only, outside the project (repeatable) |
-| `--no-sync` | Use the environment as it is, install nothing |
+| `--extra NAME` | Install the optional dependencies `NAME`. You can use it more than one time |
+| `--all-extras` | Install all optional dependencies |
+| `--group NAME` | Install the dependency group `NAME`. You can use it more than one time |
+| `--all-groups` | Install all dependency groups |
+| `--with PKG` | Add a package for this session only. The project does not change. You can use it more than one time |
+| `--no-sync` | Use the environment as it is. Install nothing |
 
-Switching environments from inside gpython is on the [Python environments](Python-environments) page.
+`--extra NAME` and `--extra=NAME` are the same.
+
+If you give a uv flag outside a uv project, gpython shows a message and uses a different environment.
+
+More about environments is on the [Python environments](Python-environments) page.
+
+## Examples
+
+```sh
+gpy --no-vim nb.py
+gpy --theme nord nb.py
+gpy --groups nb.py
+gpy --extra plots --with rich analysis.py
+```

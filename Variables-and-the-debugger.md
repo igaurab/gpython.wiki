@@ -1,68 +1,164 @@
+The variables panel shows the names that your cells defined.
+When a cell is paused, the same panel becomes the debugger.
+
 ## Variables
 
-Open with `ctrl+v`, `:vars`. The outline's neighbour in the right column
-(when both are open, the outline is on top): one row per name the cells
-defined, with its type, shape / length / dtype (`(3, 4) float64`, `len 12`),
-a short value and the cell that bound it. `ctrl+w l` focuses it, then:
+Open the panel with `ctrl+v` in cell mode, or with `:vars`.
+The panel is in the right column. When the outline is also open, the outline is above it.
 
-| key | action |
+Each row shows:
+
+- The name.
+- The type.
+- The shape, length or dtype, for example `(3, 4) float64` or `len 12`.
+- A short value.
+- The cell that set the name.
+
+Go to the panel with `ctrl+w l`. Then use these keys:
+
+| Key | Action |
 |---|---|
 | `j` / `k` | Move |
-| `enter` | The full value: scrollable text, or a table for a DataFrame or 2-D data (capped) |
-| `g` | Go to the line of the cell that defined it |
-| `d` | Delete it from the kernel (the cell becomes stale) |
+| `enter` | Show the full value: text, or a table for a DataFrame or 2-D data. The size has a limit |
+| `g` | Go to the line of the cell that set the variable |
+| `d` | Delete the variable from the kernel. The cell that set it becomes stale |
 | `/` | Filter by name or type |
-| `a` | Hide modules, functions and classes (shown by default) |
-| `q`, `escape` | Hide the panel / back to the notebook |
-
-`input()` in a cell asks at the bottom of the screen (`escape` interrupts).
+| `a` | Hide or show modules, functions and classes. They show by default |
+| `q` | Hide the panel |
+| `escape` | Go back to the notebook. The panel stays |
+| `ctrl+w h` / `j` / `k` | Go to the notebook / to the outline below or above |
 
 ## The debugger
 
-`breakpoint()` in a cell pauses it and the panel turns into
-the debugger (the bar says DEBUG, the paused line is lit in its cell). `r d` or
-`:debug` runs the current cell paused on its first line, or, when its last run
-failed, opens a post-mortem at the line that raised (the error output says so).
-The panel draws the loop stack (`for i in range(n)   i=3   4/10 ████░░`, nested
-loops under it), each list, tuple, string or 1-D array as a strip of boxes with
-an arrow for every index the code uses on it (`nums[j + 1]` gives the arrow
-`j + 1`; an index past the end is drawn after the strip in red with a warning),
-2-D lists and arrays as grids with the `[i][j]` cell lit, dicts and sets with
-added, removed and changed keys, and the locals with what changed since the
-last stop and their earlier values (`total: 0 → 1 → 4`).
+### Start the debugger
 
-| key | action |
+| How | Result |
 |---|---|
-| `n` `s` `r` `c` `q` | Next line, step into, run to return, continue, quit (the cell stops) |
-| `]` / `}` / `)` | Next iteration of the innermost loop / of the outer loop / run to the end of the innermost loop |
-| `G` | Go to iteration N (`N L` for loop level L) |
-| `b` / `B` | Stop if an expression is true (`j == len(nums) - 1`, `loss != loss`); `B` records every line on the way (`:stop if …`) |
-| `h` / `l` | Back / forward through the recorded moments: time travel over what already ran |
-| `T` | Timeline: one row per iteration, inner loops nested (`l` / `h` open and close them), changed values, ⚠ where an index was out of range |
+| Put `breakpoint()` in a cell and run it | The cell pauses on that line |
+| `r d` or `:debug` on a cell | The cell runs and pauses on its first line |
+| `r d` or `:debug` on a cell whose last run failed | The debugger opens on the line that raised the error (post-mortem) |
+
+When a cell is paused, the badge shows DEBUG and the paused line is lit in its cell.
+While no cell is paused, gpython installs nothing in the kernel. Thus a normal run has no added cost.
+
+### What the panel shows
+
+| Item | How it shows |
+|---|---|
+| Loops | `for i in range(n)   i=3   4/10 ████░░`, with nested loops below |
+| Lists, tuples, strings, 1-D arrays | A strip of boxes, with an arrow for each index that the code uses |
+| Index out of range | The arrow is after the strip, in red, with a warning |
+| 2-D lists and arrays | A grid, with the `[i][j]` cell lit |
+| Dicts and sets | Added, removed and changed keys |
+| Locals | What changed since the last stop, and the earlier values (`total: 0 → 1 → 4`) |
+
+Example: the code `nums[j + 1]` gives an arrow with the label `j + 1`.
+
+### Keys
+
+**Step**
+
+| Key | Action |
+|---|---|
+| `n` | Next line |
+| `s` | Step into a call |
+| `r` | Run until the function returns |
+| `c` | Continue |
+| `q` | Stop the debugger. The cell stops |
+
+**Loops**
+
+| Key | Action |
+|---|---|
+| `]` | Next iteration of the inner loop |
+| `}` | Next iteration of the outer loop |
+| `)` | Run to the end of the inner loop |
+| `G` | Go to iteration N of the inner loop. `N L` uses loop level L (1 is the outer loop) |
+
+**Stop on a condition**
+
+| Key | Action |
+|---|---|
+| `b` | Run until an expression is true. gpython records nothing on the way, so it is fast |
+| `B` | The same, but gpython records each line |
+| `:stop if EXPR` | The same as `b`, as a command |
+
+Example expressions: `j == len(nums) - 1`, `loss != loss`.
+
+**Time travel**
+
+| Key | Action |
+|---|---|
+| `h` / `l` | Go back / forward through the recorded steps |
+| `T` | Timeline: one row for each iteration. `l` / `h` open and close inner loops. `enter` goes to a row |
+
+The timeline shows changed values and a ⚠ where an index was out of range.
+
+**Examine**
+
+| Key | Action |
+|---|---|
 | `u` / `d` | Up / down the stack |
-| `w`, `e`, `enter` | Watch an expression, any pdb command, the full value of a local |
+| `w` | Add a watch expression |
+| `e` | Type a pdb command (`p expr`, `pp`, `!stmt`) |
+| `enter` | Show the full value of the local at the cursor |
+| `g` | Go to the paused line in its cell |
+| `a` | Hide or show modules, functions and classes |
+| `/` | Filter the locals |
+
+`r i` also stops a paused cell. `r k` restarts the kernel.
+
+### pdb breakpoints
+
+Press `e`, then type `b 12` to set a pdb breakpoint on line 12.
+gpython underlines the line in the cell. The keys `]`, `}`, `)` and `b` also stop at these breakpoints.
+
+### Library code
+
+When you step into library code with `s`, gpython records these steps too.
+They show as `file.py:12 in f()`.
 
 ## How much is recorded
 
-How much is recorded is one setting, `debug_detail`, saved in the config and
-set with `:set debug_detail=…` (it applies to the next recording):
-`full` (the default) keeps every step with every value, up to 200 MB; `auto`
-is full until a recording passes 10,000 steps, then balanced (the footer says
-`auto → balanced`); `balanced`
-keeps changes only, with a keyframe every 100 steps, and thins old iterations
-(every line of the last three, one moment per older iteration, then every 10th
-and every 100th), up to 20 MB; `lean` keeps only the loop positions and watched
-names, up to 5 MB. Each limit has its own key that overrides the preset:
-`debug_history` (`20MB`, `1GB`), `debug_events`, `debug_thinning=on|off`,
-`debug_repr_chars`, `debug_strip_items`, `debug_grid_size` and
-`debug_stats=watched|cpu|off` (`cpu` adds stats for small arrays on the CPU);
-`:set debug_history?` says what is in effect and
-where it comes from. The footer shows `full · 1,240 steps · 3.1 MB / 200 MB`.
-In every preset tensors and arrays are summarised by type, shape, dtype and
-device (no GPU sync), also inside lists; their strips show the pointers but no
-values; watched ones also get their values, mean, min, max and the NaN count.
-Stepping into library code with `s` records those steps too, shown as
-`file.py:12 in f()`.
-pdb breakpoints (`e` then `b 12`) are underlined in the cell and stop `]`, `}`,
-`)` and stop-if too.
-Nothing is installed while no cell is paused, so a normal run costs nothing.
+The debugger records each step so that you can go back in time. One setting controls the quantity: `debug_detail`.
+
+Set it with `:set debug_detail=...`. gpython saves it. It applies to the next recording.
+
+| Value | What gpython keeps | Size limit |
+|---|---|---|
+| `full` (default) | Each step with each value | 200 MB |
+| `auto` | Same as `full` until 10,000 steps, then same as `balanced` | — |
+| `balanced` | Changes only, with a full copy each 100 steps. Old iterations become thinner | 20 MB |
+| `lean` | Only the loop positions and the watched names | 5 MB |
+
+How `balanced` makes old iterations thinner: it keeps each line of the last three iterations,
+one moment for each older iteration, then each 10th and each 100th.
+
+The footer of the panel shows the status, for example `full · 1,240 steps · 3.1 MB / 200 MB`.
+With `auto`, the footer shows `auto → balanced` after the change.
+
+### Limits that you can set one by one
+
+Each key replaces one limit of the selected `debug_detail` value.
+
+| Key | Meaning | `full` | `balanced` | `lean` |
+|---|---|---|---|---|
+| `debug_history` | Maximum memory, for example `20MB` or `1GB` | 200 MB | 20 MB | 5 MB |
+| `debug_events` | Maximum number of recorded steps | 2,000,000 | 200,000 | 50,000 |
+| `debug_thinning` | `on` or `off`: make old iterations thinner | off | on | aggressive |
+| `debug_repr_chars` | Maximum characters of a value | 2000 | 80 | 40 |
+| `debug_strip_items` | Maximum items in a strip | 500 | 40 | 20 |
+| `debug_grid_size` | Maximum rows and columns in a grid | 50 | 20 | 10 |
+| `debug_stats` | `watched`, `cpu` or `off`: statistics for arrays | watched | watched | watched |
+
+- `debug_stats=cpu` adds statistics for small arrays that are on the CPU.
+- `:set debug_history?` shows the value in effect and where it comes from. This works for each `debug_` key.
+
+### Tensors and arrays
+
+For all values of `debug_detail`:
+
+- gpython shows tensors and arrays by type, shape, dtype and device. This applies in lists too.
+- gpython does not synchronize with the GPU.
+- The strips show the pointers but no values.
+- Watched tensors and arrays also show their values, mean, min, max and the NaN count.

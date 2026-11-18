@@ -1,44 +1,166 @@
-gpython tracks which variables each cell defines and uses, and runs follow that graph.
+gpython reads the code of each cell. It finds the variables that the cell defines and the
+variables that the cell uses. From this, gpython knows which cells depend on which.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Stale cell | A cell that is out of date: it did not run, you changed it, or one of its inputs changed |
+| Cell number | The number in the cell header, for example `c6` |
+| Kernel | The Python process that runs the cells of one notebook |
+
+## What a run does
+
+When you run a cell, gpython does these steps:
+
+1. It runs the stale cells that this cell uses.
+2. It runs the cell.
+3. It handles the cells that use the variables of this cell. The *run mode* controls this step.
 
 ## Run modes
 
-Running a cell first runs the stale cells it depends on (never run, edited
-since, or their inputs changed), then the cell. What happens to the cells
-*below* it, the ones that use its variables, is the **run mode** (`f3`, saved):
+| Mode | What occurs to the cells that use this cell |
+|---|---|
+| lazy (default) | gpython marks them stale. You run them when you want |
+| reactive | gpython runs them immediately, as marimo does |
 
-- **lazy** (the default): they are only marked stale. You run what you want,
-  when you want, without moving: `r 6` runs cell c6, `r c` this cell, `r r` the cell you ran last, `r C` the
-  cells down to this one, `r a` the cells after it, `r A` all, `r s` the stale
-  ones (`f4`); `r k` restarts the kernel, `r R` restarts and runs all, `r i`
-  interrupts; `r t 5` times this cell over five runs and prints a bordered table
-  under it (mean, median, std, variance, p50 / p90 / p99, min, max), like
-  `%%timeit` (`r t` alone runs it once; `:timeit 5`).
-  The same keys work in the editor's normal mode, where `space r …` is a synonym.
-- **reactive**: they re-run automatically, like marimo.
+Change the mode with `f3`, `:lazy`, `:set lazy` or `:set nolazy`. gpython saves the mode.
+
+## Run keys
+
+These keys work in all modes.
+
+| Key | Action |
+|---|---|
+| `shift+enter` | Run the cell, then go to the next cell. On the last cell, make a new cell |
+| `ctrl+enter`, `ctrl+shift+enter` | Run the cell and stay |
+| `alt+enter` | Run the cell and add a new cell below |
+| `ctrl+e` | Run the cell and stay. Cell mode only |
+| `f5` | Run all cells |
+| `f4` | Run the stale cells |
+| `ctrl+k` | Stop the code that runs. Not in insert mode |
+
+## The `r` keys
+
+Press `r`, then a second key. The cursor does not move.
+
+- In cell mode, use `r` or `space r`.
+- In the editor (normal mode), use `space r`. There, `r` alone is the vim replace command.
+
+| Keys | Action | Command |
+|---|---|---|
+| `r 6` | Run cell `c6`. The stale cells that it uses run first | `:run 6` |
+| `r c` | Run this cell | |
+| `r r` | Run the cell that ran last | |
+| `r C` | Run the cells from the first cell to this cell | |
+| `r a` | Run the cells after this cell | |
+| `r A` | Run all cells | `:run` |
+| `r s` | Run the stale cells | `:stale` |
+| `r k` | Restart the kernel | `:restart` |
+| `r R` | Restart the kernel and run all cells | |
+| `r i` | Stop the code that runs | `:interrupt` |
+| `r d` | Debug this cell. See [Variables and the debugger](Variables-and-the-debugger) | `:debug` |
+| `r t` | Measure the run time of this cell | `:timeit` |
+
+For `r 6`, gpython runs the cell when the number is complete, when you press `enter`, or after
+a short pause. `escape` cancels. If you type no digit in 3 seconds, the sequence stops.
+
+More commands: `:runabove` runs the cells above this cell. `:runbelow` runs this cell and the cells below it.
+
+## Measure the run time
+
+| Key or command | Result |
+|---|---|
+| `r t` or `:timeit` | Run the cell one time |
+| `r t 5` or `:timeit 5` | Run the cell five times |
+| `t` in cell mode, `:set time` | Show the last run time in each cell header |
+
+`r t` prints a table below the cell: mean, median, std, variance, p50, p90, p99, min and max.
+It is equivalent to `%%timeit`.
+
+## Rules for names
+
+These rules are the same as in marimo.
+
+- Only one cell can define a name.
+- Two cells can contain the same import, for example `import seaborn as sns`. The first cell owns the name.
+- A name that starts with `_` is private to its cell.
+- gpython tracks changes in place at the top level of a cell, for example `xs.append(1)` and `d["k"] = v`:
+  - The cells that read the object run after the cell that changes it.
+  - If you run the cell that changes the object, gpython first runs the cell that made the object again. Thus the object starts clean.
 
 ## Concurrent cells
 
-Turn on with `:set concurrent`, off by default, saved: cells of a run that share no
-state run at the same time, on threads in the one kernel. A cell may join others only if neither
-writes anything the other reads or writes (Bernstein's conditions); gpython works this out from
-the code, counting as a write every assignment, in-place change (`xs.append`, `d[k] = v`, a
-function that changes a global), call it does not know, and effect such as writing a file,
-seeding `random` or drawing with `plt`. Magics, top-level `await`, `input()` and `breakpoint()`
-run alone. Each cell's output, errors and `r i` still work per cell. `:groups` (or
-`gpy --groups nb.py`) shows the groups and what each cell waits for; `:set concurrency=N` caps
-how many run at once (1 runs them one by one). After a group, the names its cells shared are
-checked: if one changed anyway, its readers are marked stale and run one by one from then on
-(`:set noconcurrent_verify` turns the check off). Network calls, sleeps and NumPy run in
-parallel; pure-Python loops take turns (the GIL); cells that write files run one at a time.
-While a group runs, NumPy's math libraries are held to their share of the cores with
-`threadpoolctl` (a gpython dependency); a kernel in a project `.venv` or conda env needs it
-installed there too, or parallel NumPy cells may oversubscribe the cores.
+Concurrent mode runs cells at the same time when they share no state.
+The cells run on threads in the one kernel. The mode is off by default.
 
-## Rules (same as marimo)
+### Settings
 
-- A name may be defined in only one cell. Repeating the identical import
-  (`import seaborn as sns` in two cells) is allowed; the first cell owns the name.
-- Names starting with `_` are private to their cell.
-- In-place changes (`xs.append(1)`, `d["k"] = v`) at a cell's top level are
-  tracked: readers below run after the mutator, and running the mutator first
-  re-runs the cell that created the object so it starts fresh.
+| Command | Effect |
+|---|---|
+| `:set concurrent` / `:set noconcurrent` | Turn the mode on or off. Saved |
+| `:set concurrency=N` | Run a maximum of N cells at the same time. `1` runs them one after the other |
+| `:set concurrent_verify` / `:set noconcurrent_verify` | Turn the check after each group on or off. On by default |
+| `:groups` | Show the groups, and what each cell waits for |
+| `gpy --groups nb.py` | Print the same data without starting gpython |
+
+The default for `concurrency` is the number of processor cores plus 4, with a maximum of 32.
+
+### Which cells can run together
+
+Two cells can run together only if neither cell writes something that the other cell reads or
+writes (Bernstein's conditions). gpython finds this from the code.
+
+gpython counts each of these as a write:
+
+- An assignment.
+- A change in place: `xs.append(...)`, `d[k] = v`, a function that changes a global.
+- A call to a function that gpython does not know.
+- An effect: writing a file, seeding `random`, drawing with `plt`.
+
+These cells always run alone:
+
+- Cells with magics (`%...`).
+- Cells with a top-level `await`.
+- Cells with `input()`.
+- Cells with `breakpoint()`.
+
+### The check after a group
+
+After a group runs, gpython examines the names that the cells of the group shared.
+If one of these names changed, gpython marks its readers stale.
+From then on, the cells of that run go one after the other.
+
+### Limits
+
+| Type of work | Result |
+|---|---|
+| Network calls, sleeps, NumPy | Run in parallel |
+| Pure Python loops | Take turns, because of the GIL |
+| Cells that write files | Run one at a time |
+
+Output, errors and `r i` work for each cell independently.
+
+While a group runs, gpython limits the math libraries of NumPy to their share of the cores.
+It uses `threadpoolctl` for this. gpython installs `threadpoolctl` with itself.
+If the kernel runs in a project `.venv` or a conda environment, install `threadpoolctl` there too.
+If you do not, parallel NumPy cells can use too many threads.
+
+## asyncio in cells
+
+- A top-level `await` works in a cell.
+- `asyncio.run(...)`, `loop.run_until_complete(...)`, `asyncio.Runner` and `anyio.run` also work in a cell.
+  A library that calls them for you works too.
+- `ctrl+k` or `r i` stops a cell that waits in `await`.
+
+## `input()`
+
+When a cell calls `input()`, gpython asks for the text at the bottom of the screen.
+`escape` stops the cell.
+
+## Large notebooks
+
+- A run sends its cells to the kernel as one request. The screen updates some times each second while results arrive.
+- When a notebook has more than 100 cells, gpython builds only the cells near the visible area.
+  Keys, searches and `:` ranges continue to work on all cells.
+- The kernel starts before the first frame, so the first cell can run sooner.
