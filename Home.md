@@ -16,5 +16,6 @@ Inside gpython, `f1` (or `?` in cell mode) shows every key.
 | [Python environments](Python-environments) | Switching venvs, new uv envs, installing packages, missing modules |
 | [Images](Images) | Matplotlib figures in the terminal, the full-screen viewer, `:img` |
 | [Themes and status bar](Themes-and-status-bar) | Theme picker, the bottom bar's modules, cell headers, the config file |
+| [Configuration](Configuration) | Every setting, its `:set` command and its `config.toml` key: concurrent cells, run mode, vim, autoinstall |
 | [File formats](File-formats) | `.py` scripts, `# %%` cells, marimo notebooks, `.ipynb` |
 | [Development](Development) | Source layout, tests, how a release is made |

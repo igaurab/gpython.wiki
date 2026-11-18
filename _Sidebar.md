@@ -10,6 +10,7 @@ Using it
 - [Images](Images)
 
 Workspace
+- [Configuration](Configuration)
 - [Files, windows and tabs](Files-windows-and-tabs)
 - [Python environments](Python-environments)
 - [Themes and status bar](Themes-and-status-bar)

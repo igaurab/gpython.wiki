@@ -43,6 +43,4 @@ Cell headers read `✓ c3 [4] 1.25s  defines x · uses y`: display position,
 execution count (like Jupyter's `In [4]`) and, when `t` has turned it on, the run
 time (`12ms`, `420ms`, `1.25s`, `1m 05s`).
 
-## Config file
-
-Settings are remembered in `~/.config/gpython/config.toml`: `vim`, `line_numbers`, `timing`, `run_mode`, `theme`, `status_bar`, the `[status]` table above, `install_mode` and the `debug_*` keys described in [Variables and the debugger](Variables-and-the-debugger).
+Every setting and the config file are on the [Configuration](Configuration) page.
