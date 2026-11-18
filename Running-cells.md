@@ -26,6 +26,11 @@ When you run a cell, gpython does these steps:
 
 Change the mode with `f3`, `:lazy`, `:set lazy` or `:set nolazy`. gpython saves the mode.
 
+A stale cell keeps its old output on the screen until you run it.
+For a `.py` notebook, gpython remembers this when you quit: an output that came from older code,
+or from older inputs, is marked stale again when you open the file.
+A cell whose code a different program changed is also marked stale. See [File formats](File-formats#when-a-different-program-changed-the-file).
+
 ## Run keys
 
 These keys work in all modes.

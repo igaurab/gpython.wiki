@@ -8,6 +8,7 @@ Text in `[ ]` is optional.
 | Command | Action |
 |---|---|
 | `:w [file]` | Save. With a name, save as that file |
+| `:clean` | Save this `.py` file without its `# %%` lines. The cell borders go to `~/.gpython/cells` |
 | `:wa` | Save all notebooks |
 | `:q` | Close this window. The last window quits gpython. gpython asks about changes that are not saved |
 | `:q!` | Close this window and do not save |

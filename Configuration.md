@@ -91,6 +91,15 @@ See [Missing modules](Python-environments#missing-modules).
 | Theme | `:theme name`, `ctrl+t` | `theme = "nord"` | terminal |
 | Bottom bar | `:set statusbar` / `:set nostatusbar` | `status_bar = true` | on |
 
+### Files
+
+| Setting | Command or key | Key in `config.toml` | Default |
+|---|---|---|---|
+| Keep the `# %%` lines of a `.py` file | `:set markers` / `:set nomarkers` | `markers = true` | on |
+
+With `markers = false`, each save writes a `.py` file without `# %%` lines.
+`:clean` does this one time, for the open file. See [File formats](File-formats).
+
 `--theme NAME` on the command line sets the theme for one session.
 
 ## Bottom bar settings
@@ -187,7 +196,7 @@ To make gpython forget the environment of a notebook, delete its `env:` line.
 | Location | Contents | Written when |
 |---|---|---|
 | `~/.config/gpython/config.toml` | Settings, and the data for each notebook | You change a setting |
-| `~/.gpython/cells/` | Cell layout and outputs of plain `.py` notebooks | You save or run a plain `.py` notebook |
+| `~/.gpython/cells/` | Cell layout of plain `.py` notebooks and outputs of all `.py` notebooks | You save or run a `.py` notebook |
 | `~/.cache/gpython/images/` | Pictures that markdown cells downloaded | A markdown cell loads a picture from the internet |
 | The folder of the notebook | Images that you save with `s` or `:img save` | You save an image |
 | `<temporary folder>/gpython/` | Images that you open in the browser | `o`, `:img open`, the View button |
@@ -203,16 +212,20 @@ The data that does not fit in the script goes into this folder:
 |---|---|
 | `<content>/<path>.json` | Where each cell starts and ends, which cells are markdown, which cells have hidden code |
 | `<content>/<path>.out.json` | The last outputs, the run number and the run time of each code cell |
+| `by-path/<path>.json` | The text and the cell layout that gpython last saved for this location |
+| `by-path/<path>.out.json` | The code of each cell and the outputs that gpython last stored for this location |
 
 `<content>` is a hash of the text of the file. `<path>` is a hash of the location of the file.
+A `.py` file with `# %%` lines and a marimo notebook have only the `.out.json` files.
 
 Rules:
 
 - If you move, rename or copy a file and do not change it, gpython finds the layout again from the text.
-- If a different editor changes the file, the layout does not apply. gpython divides the file into cells again.
+- If a different program changes the file, gpython compares it with the `by-path` files. It keeps the cells and the outputs that are still there. A cell with changed code shows its old output and is marked stale. See [File formats](File-formats#when-a-different-program-changed-the-file).
+- If no cell is left, or the file was never saved by gpython, gpython divides the file into cells again.
 - gpython deletes entries that it did not read or write for 30 days. It does this check a maximum of one time each day.
 
-It is safe to delete this folder. You lose only the cell borders and the saved outputs of plain scripts.
+It is safe to delete this folder. You lose only the cell borders of plain scripts and the saved outputs.
 
 ### What gpython does not write
 

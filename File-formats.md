@@ -24,8 +24,27 @@ gpython keeps this data outside the file, in `~/.gpython/cells`:
 - The last outputs, the run number and the run time of each code cell.
 
 When you open the file again, the cells and their outputs come back.
-If a different editor changed the file, gpython divides it into cells again.
 More details are in [Configuration](Configuration#gpythoncells).
+
+### When a different program changed the file
+
+An editor, git or an agent can change the file while gpython does not have it open.
+gpython compares the file with what it last saved, and keeps what is still there:
+
+| What changed | What gpython shows |
+|---|---|
+| Nothing in a cell | The cell and its output, as before |
+| A line in a cell | The same cell with the new code. Its old output stays, and the cell is marked stale |
+| A cell that uses the names of a changed cell | Its old output stays, and the cell is marked stale |
+| New code between cells or at the end | New cells |
+| New lines directly after a cell, with no empty line | They go into that cell |
+| A cell that was deleted | The cell is gone. The other cells stay |
+| All the lines of a cell | New cells, divided as for a script that gpython opens for the first time |
+
+A stale cell needs a run. Press `f4` to run all stale cells.
+gpython does not remove an old output until you run the cell or use `:clear`.
+
+This is also for the outputs of `.py` files with `# %%` lines and of marimo notebooks.
 
 ## `.py` with `# %%` cells
 
@@ -37,6 +56,10 @@ This is the format of VS Code and Jupytext.
 | `# %% [markdown]` | A markdown cell starts. Its lines start with `# ` |
 
 A file that has `# %%` lines keeps them when you save.
+
+To remove the `# %%` lines, use `:clean`. gpython saves the file as a plain script and keeps
+where the cells are in `~/.gpython/cells`. The outputs stay. Markdown cells become `"""text"""`
+strings. `:set nomarkers` does this for each `.py` file that you save, and `:set markers` stops it.
 
 To get this format from a plain script, use `:copy all metadata`. It copies the notebook to the
 clipboard with the `# %%` lines.
@@ -73,3 +96,5 @@ In the kernel, a small `marimo` substitute supplies `mo.md`, `mo.Html`, `mo.hsta
 | `:copy` | This cell |
 | `:copy all` | The notebook as code. Markdown cells become comments |
 | `:copy all metadata` | The same, with the `# %%` lines |
+
+`:clean` changes the file itself: it saves the `.py` file without its `# %%` lines.
