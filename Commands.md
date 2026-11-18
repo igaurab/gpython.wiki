@@ -41,6 +41,7 @@ Other commands do not: `:D` is not `:d`.
 |---|---|
 | `:sp [file]` | Split into top and bottom |
 | `:vs [file]` | Split into left and right |
+| `:split v [file]` / `:split h [file]` | Split into left and right / top and bottom. The direction comes before the file name |
 | `:only` | Close all other windows in this tab |
 | `:zoom` | Make this window fill the tab, or show the splits again |
 | `:windows`, `:wm` | Open the window manager |

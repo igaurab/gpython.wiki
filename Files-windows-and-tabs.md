@@ -102,8 +102,8 @@ In insert mode `ctrl+w` deletes a word. Press `escape` first.
 
 | Key | Command | Action |
 |---|---|---|
-| `ctrl+w s` | `:sp [file]` | New window below. Without a file: an empty notebook |
-| `ctrl+w v` | `:vs [file]` | New window on the right |
+| `ctrl+w s` | `:sp [file]`, `:split h [file]` | New window below. Without a file: an empty notebook |
+| `ctrl+w v` | `:vs [file]`, `:split v [file]` | New window on the right |
 | `ctrl+w q` | `:q` | Close this window. gpython asks if there are changes. The last window quits |
 | `ctrl+w o` | `:only` | Keep only this window |
 
