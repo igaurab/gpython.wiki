@@ -40,6 +40,20 @@ Rules:
 - gpython uses an empty window without a name before it makes a new one.
 - While the explorer has the keyboard, the mode badge shows NORMAL.
 
+### Folder icons
+
+Each folder has an arrow, a folder icon and its name in the second color of the theme.
+An open folder has a different icon. Files have no icon.
+
+| Setting | Folder that is closed | Folder that is open |
+|---|---|---|
+| `:set icons` (default) | Arrow that points right, closed-folder icon | Arrow that points down, open-folder icon |
+| `:set noicons` | `▸` | `▾` |
+
+The icons are characters of a [Nerd Font](https://www.nerdfonts.com).
+The font of your terminal must be a Nerd Font. If it is not, you see empty boxes.
+Then type `:set noicons`. gpython saves this as `icons = false` in the [config file](Configuration).
+
 ### Go between the explorer and the notebook
 
 | Key | Action |

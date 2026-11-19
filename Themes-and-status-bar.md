@@ -40,7 +40,11 @@ The syntax colors are the 16 named colors of the terminal.
 | Tokyo Night | `tokyo-night`, `tokyo-night-light` |
 | Solarized | `solarized-dark`, `solarized-light` |
 | Monokai | `monokai`, `monokai-light` |
+| Hiberbee | `hiberbee`, `hiberbee-light` |
 | Textual | The themes that come with Textual, for example `textual-dark`, `flexoki`, `rose-pine`, `atom-one-dark` |
+
+`hiberbee` has the colors of the NvChad theme with that name, as Neovim shows a Python file,
+and function calls in green. `hiberbee-light` is the light theme that gpython adds for it.
 
 Short names: `catppuccin` is `catppuccin-mocha`. `material` and `material-dark` are
 `material-darker`. `gruvbox-dark` is `gruvbox`.

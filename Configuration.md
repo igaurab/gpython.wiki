@@ -36,6 +36,7 @@ run_mode = "lazy"
 line_numbers = true
 timing = false
 concurrent = false
+icons = true
 
 [status]
 cpu = false
@@ -90,6 +91,11 @@ See [Missing modules](Python-environments#missing-modules).
 |---|---|---|---|
 | Theme | `:theme name`, `ctrl+t` | `theme = "nord"` | terminal |
 | Bottom bar | `:set statusbar` / `:set nostatusbar` | `status_bar = true` | on |
+| Folder icons in the file explorer | `:set icons` / `:set noicons` | `icons = true` | on |
+
+The folder icons come from a [Nerd Font](https://www.nerdfonts.com). If the font of your terminal
+is not a Nerd Font, the explorer shows empty boxes. Then use `:set noicons`.
+See [Folder icons](Files-windows-and-tabs#folder-icons).
 
 ### Files
 

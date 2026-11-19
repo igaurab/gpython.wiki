@@ -26,6 +26,16 @@ If you do not want vim keys, type `:set novim`.
 
 **Solution:** This is the intended function. In insert mode, the two keys delete a character.
 
+## The file explorer shows empty boxes or `?` in front of folders
+
+**Cause:** The folder icons are characters of a [Nerd Font](https://www.nerdfonts.com).
+The font of your terminal does not have them.
+
+**Solution:** Use one of these:
+
+- Type `:set noicons`. The explorer then shows `▸` and `▾`. gpython saves the setting.
+- Set a Nerd Font as the font of your terminal.
+
 ## Images show as colored blocks or as buttons
 
 **Cause:** The terminal has no graphics protocol that gpython can use, or gpython runs in tmux.
