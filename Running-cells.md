@@ -38,7 +38,7 @@ These keys work in all modes.
 | Key | Action |
 |---|---|
 | `shift+enter` | Run the cell, then go to the next cell. On the last cell, make a new cell |
-| `ctrl+enter`, `ctrl+shift+enter` | Run the cell and stay |
+| `ctrl+enter` | Run the cell and stay |
 | `alt+enter` | Run the cell and add a new cell below |
 | `ctrl+e` | Run the cell and stay. Cell mode only |
 | `f5` | Run all cells |

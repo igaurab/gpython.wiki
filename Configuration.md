@@ -158,6 +158,7 @@ These settings are for the [agent panel](Agents).
 | The agent that `:agent` starts | `:agent default codex` | `[agent]` `default = "codex"` | the first installed agent |
 | The agent's tool calls in the conversation | `:agent tools keep`, `fold` or `hide` | `[agent]` `tools = "fold"` | fold |
 | The agent's thoughts in the conversation | `:agent thoughts keep`, `fold` or `hide` | `[agent]` `thoughts = "fold"` | fold |
+| The width of the agent panel | Drag the left edge of the panel | `[agent]` `width = 64` | 64 |
 | One more agent, or another command for a built-in one | | `[agents]` `NAME = "command"` | |
 
 ```toml

@@ -77,6 +77,7 @@ Other commands do not: `:D` is not `:d`.
 |---|---|
 | `:N` | Go to cell N |
 | `:new` | Make a new cell below |
+| `:splitcell` | Split this cell: the lines below the cursor line move to a new cell under it (`ctrl+shift+enter`) |
 | `:delete`, `:d` | Delete the cell. In the editor, `:d` deletes lines |
 | `:undo` / `:redo` | Undo / redo |
 | `:md` / `:code` | Change the cell to markdown / code |
@@ -107,6 +108,7 @@ See [Images](Images).
 | `:agent` | Show or hide the [agent panel](Agents). The first time, start the agent |
 | `:agent NAME` | Start that agent: `claude`, `codex`, `opencode`, `gemini`, `pi`, or a name from the config |
 | `:agent new` / `:agent stop` / `:agent hide` | New conversation / end the agent / hide the panel |
+| `:agent model [NAME]` | Choose the agent's model, from a list or by name |
 | `:agent default NAME` | Set the agent that `:agent` starts |
 | `:agent tools MODE` / `:agent thoughts MODE` | What stays in the conversation: `keep`, `fold` or `hide` |
 | `:agent link` | Let an agent in another terminal use the notebook (`gpython mcp`) |

@@ -8,6 +8,7 @@ On this page:
 - [Open the panel](#open-the-panel)
 - [Keys in the panel](#keys-in-the-panel)
 - [Choose the agent](#choose-the-agent)
+- [Choose the model](#choose-the-model)
 - [What stays in the conversation](#what-stays-in-the-conversation)
 - [What the agent can do](#what-the-agent-can-do)
 - [Add another agent](#add-another-agent)
@@ -36,6 +37,7 @@ To check an agent, run its own command in a terminal (`claude`, `codex`, `openco
 | Command | Result |
 |---|---|
 | `:agent` | Show the panel and go to it. The first time, this starts the agent. From the panel, `:agent` hides it |
+| `space a` | The same, from the editor's normal mode and from cell mode |
 | `:agent codex` | Start that agent in a new conversation |
 | `:agent new` | Start a new conversation with the same agent |
 | `:agent stop` | End the agent. The conversation stays on screen |
@@ -57,6 +59,9 @@ With each line, gpython tells the agent which notebook is open, how many cells i
 | `escape` | Go back to the notebook. The panel stays |
 | `ctrl+w h` | Go back to the notebook |
 | `ctrl+w l` | From the rightmost window: go to the panel |
+| `/model` then `enter` | Choose the agent's model. Refer to [Choose the model](#choose-the-model) |
+
+To make the panel wider or narrower, drag its left edge with the mouse. gpython keeps the width.
 
 While the cursor is in the panel, the notebook keys (`ctrl+d`, `ctrl+n` and the others) do nothing to the notebook.
 
@@ -75,6 +80,18 @@ In the config file:
 [agent]
 default = "codex"
 ```
+
+## Choose the model
+
+The title of the panel shows the model in use, at the right.
+
+| Command | Result |
+|---|---|
+| `/model` in the panel, or `:agent model` | Show the agent's models. `j` / `k` move, `enter` chooses, `escape` keeps the current model |
+| `/model NAME` in the panel, or `:agent model NAME` | Choose a model by its name or by a part of its name |
+
+- The models are those that the agent offers. If an agent gives no list, gpython tells you, and you choose the model in the agent's own program.
+- The choice is for this conversation. A new conversation starts with the agent's own default model.
 
 ## What stays in the conversation
 
@@ -151,11 +168,12 @@ An agent that runs in its own terminal can use the same notebook tools. gpython 
 | `[agent] default` | An agent name | The first installed agent | `:agent default NAME` |
 | `[agent] tools` | `keep`, `fold`, `hide` | `fold` | `:agent tools MODE` |
 | `[agent] thoughts` | `keep`, `fold`, `hide` | `fold` | `:agent thoughts MODE` |
+| `[agent] width` | The width of the panel in columns | `64` | Drag the left edge of the panel |
 | `[agents] NAME` | A command | | |
 
 ## Limits
 
 - If the agent changes the notebook's file on disk, the open window does not show the change. gpython tells the agent to use the notebook tools. If it happens, `:e! file` opens the file again and discards what the window has.
 - The line that you type is one line.
-- The agent's model and mode are those of its own program. gpython has no picker for them.
+- gpython does not keep the model that you choose for the next conversation. It has no picker for the agent's mode.
 - A new conversation does not remember the previous one.

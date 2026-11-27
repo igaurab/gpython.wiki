@@ -142,6 +142,7 @@ Text that you copy also goes to the system clipboard.
 |---|---|
 | `space r …` | Run cells. See [The `r` keys](Running-cells#the-r-keys) |
 | `space f f` | Find a file by name |
+| `space a` | Show the agent panel and go to it |
 | `K` | Show the help of the kernel for the name at the cursor, as `name?` does |
 | `ga` / `ctrl+g` | Show the character code / the line and column |
 | `ZZ` / `ZQ` | Save and close the window / close and do not save |

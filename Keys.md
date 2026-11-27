@@ -58,7 +58,8 @@ mode also `ctrl+h`, `ctrl+k`, `ctrl+t` and `ctrl+w`. See [What changed for vim](
 | Key | Action |
 |---|---|
 | `shift+enter` | Run the cell, then go to the next cell. On the last cell, make a new cell. A markdown cell shows its text |
-| `ctrl+enter`, `ctrl+shift+enter` | Run the cell and stay |
+| `ctrl+enter` | Run the cell and stay |
+| `ctrl+shift+enter` | Split the cell: the lines below the cursor line move to a new cell under it (`:splitcell`) |
 | `alt+enter` | Run the cell and add a new cell below |
 | `ctrl+e` | Run the cell and stay. Cell mode only |
 | `f5` | Run all cells |
@@ -151,6 +152,7 @@ The history keeps 500 steps.
 | Key | Action |
 |---|---|
 | `space f f` | Find a file by name. See [File finder](Files-windows-and-tabs#file-finder) |
+| `space a` | Show the [agent panel](Agents) and go to it |
 | `:` | Type a command |
 | `?` | Help |
 
