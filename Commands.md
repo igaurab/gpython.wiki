@@ -104,6 +104,12 @@ See [Images](Images).
 |---|---|
 | `:outline`, `:tags` | Show or hide the outline panel |
 | `:vars` | Show or hide the variables panel |
+| `:agent` | Show or hide the [agent panel](Agents). The first time, start the agent |
+| `:agent NAME` | Start that agent: `claude`, `codex`, `opencode`, `gemini`, `pi`, or a name from the config |
+| `:agent new` / `:agent stop` / `:agent hide` | New conversation / end the agent / hide the panel |
+| `:agent default NAME` | Set the agent that `:agent` starts |
+| `:agent tools MODE` / `:agent thoughts MODE` | What stays in the conversation: `keep`, `fold` or `hide` |
+| `:agent link` | Let an agent in another terminal use the notebook (`gpython mcp`) |
 | `:theme [name]` | Set the theme. Without a name, show the current theme |
 | `:help` | Show the keys and commands |
 | `:version` | Show the gpython version |

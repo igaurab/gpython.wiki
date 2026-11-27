@@ -10,6 +10,7 @@ Use the notebook
 - [Markdown cells](Markdown-cells)
 - [Variables and the debugger](Variables-and-the-debugger)
 - [Images](Images)
+- [Agents](Agents)
 
 Set up the workspace
 - [Configuration](Configuration)

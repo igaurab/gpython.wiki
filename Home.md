@@ -29,6 +29,7 @@ The package name on PyPI is `gpynb`. The commands are `gpython` and `gpy`.
 | [Markdown cells](Markdown-cells) | Text cells, pictures in text cells |
 | [Variables and the debugger](Variables-and-the-debugger) | The variables panel, `breakpoint()`, recorded steps |
 | [Images](Images) | Figures in the terminal, the image viewer, `:img` |
+| [Agents](Agents) | A coding agent beside the notebook: Claude Code, Codex, OpenCode, Gemini, pi, `:agent` |
 
 **Set up the workspace**
 

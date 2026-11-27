@@ -164,6 +164,7 @@ The history keeps 500 steps.
 | Variables | [Variables and the debugger](Variables-and-the-debugger#variables) |
 | Debugger | [Variables and the debugger](Variables-and-the-debugger#the-debugger) |
 | Image viewer | [Images](Images#image-viewer) |
+| Agent | [Agents](Agents#keys-in-the-panel) |
 
 ## Text pages
 

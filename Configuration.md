@@ -11,6 +11,7 @@ On this page:
 - [Settings](#settings)
 - [Bottom bar settings](#bottom-bar-settings)
 - [Debugger settings](#debugger-settings)
+- [Agent settings](#agent-settings)
 - [Experimental settings](#experimental-settings)
 - [Data that gpython saves for each notebook](#data-that-gpython-saves-for-each-notebook)
 - [Environment variables](#environment-variables)
@@ -147,6 +148,29 @@ See [Bottom bar](Themes-and-status-bar#bottom-bar) for what each module shows.
 `:set debug_history?` shows the value in effect and where it comes from. This works for each `debug_` key.
 
 The values of each preset are in [How much is recorded](Variables-and-the-debugger#how-much-is-recorded).
+
+## Agent settings
+
+These settings are for the [agent panel](Agents).
+
+| Setting | Command | Key in `config.toml` | Default |
+|---|---|---|---|
+| The agent that `:agent` starts | `:agent default codex` | `[agent]` `default = "codex"` | the first installed agent |
+| The agent's tool calls in the conversation | `:agent tools keep`, `fold` or `hide` | `[agent]` `tools = "fold"` | fold |
+| The agent's thoughts in the conversation | `:agent thoughts keep`, `fold` or `hide` | `[agent]` `thoughts = "fold"` | fold |
+| One more agent, or another command for a built-in one | | `[agents]` `NAME = "command"` | |
+
+```toml
+[agent]
+default = "codex"
+tools = "fold"
+thoughts = "fold"
+
+[agents]
+mine = "my-agent --acp"
+```
+
+`fold` shows the items while the agent works. When the agent is done, one line tells you how many tool calls there were.
 
 ## Experimental settings
 
